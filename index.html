@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sua Retrospectiva TACO 2026</title>
+<meta name="description" content="Veja como foi o seu 2026 com a TACO.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#314572;--teal:#6aaec3;--mag:#d00c65;--org:#e27b37;--lime:#c2d841;--ink:#1a2140}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1a2140}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:#fff;display:flex;justify-content:center;align-items:center}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.phone{position:relative;width:100%;height:100%;max-width:440px;overflow:hidden;background:#000}
+@media(min-width:600px){.phone{height:min(900px,96vh);border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.4)}}
+.bars{position:absolute;inset:calc(10px + env(safe-area-inset-top)) 12px auto;display:flex;gap:4px;z-index:5}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.bars i.on{background:#fff}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;padding:calc(46px + env(safe-area-inset-top)) 22px calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;position:relative;overflow-y:auto;overflow-x:hidden}
+.s>*{position:relative;z-index:1}
+.s .lg{width:74px;height:29px;color:#fff;flex:none;margin-bottom:auto}
+.s:not(.cover):not(.mid)>:last-child{margin-bottom:auto}
+.mid{justify-content:center}
+.s h2{font-size:clamp(28px,8vw,36px);font-weight:900}
+.s .hi{font-family:Archivo;font-weight:900;font-size:clamp(46px,14vw,60px);line-height:.95}
+.s p{margin:0;font-size:16.5px;line-height:1.42}
+.s .k{font-size:14px;opacity:.88;margin:0}
+.s.lt{color:var(--ink)}.s.lt .lg{color:var(--navy)}
+.dots{position:absolute;inset:0;z-index:0;pointer-events:none}
+.dots i{position:absolute;border-radius:50%}
+.nav{position:absolute;inset:auto 12px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;z-index:5}
+.nav button{background:rgba(255,255,255,.95);color:var(--ink);border:0;border-radius:99px;min-width:44px;height:44px;padding:0 18px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.nav button:disabled{opacity:.35}
+.cover{justify-content:flex-end;background:var(--ink)}
+.cover .ph{position:absolute;inset:0;z-index:0;background:url(img/loja.jpg) center/cover}
+.cover .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,33,64,.15) 0%,rgba(26,33,64,.35) 35%,rgba(26,33,64,.96) 68%)}
+.cover .lg{position:absolute;top:calc(44px + env(safe-area-inset-top));left:22px;width:110px;height:43px}
+.go{align-self:flex-start;background:var(--lime);color:var(--ink);border:0;border-radius:99px;min-height:46px;padding:0 22px;font-weight:700;font-family:Archivo;font-size:17px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.badge{width:118px;height:118px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.14),0 0 0 22px rgba(255,255,255,.07);margin:10px 0 10px 4px}
+.badge svg{width:62px;height:62px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.stats div{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 8px;text-align:center}
+.stats b{display:block;font-family:Archivo;font-size:26px;line-height:1}
+.stats span{font-size:12.5px;opacity:.9}
+.store{padding:0 0 calc(76px + env(safe-area-inset-bottom));background:var(--navy)}
+.store .pic{height:42%;background:url(img/loja.jpg) center/cover;flex:none;position:relative}
+.store .pic .lg{position:absolute;top:calc(44px + env(safe-area-inset-top));left:22px}
+.store .bd{padding:4px 22px 0;display:flex;flex-direction:column;gap:10px}
+.wa{display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.35;text-decoration:none}
+.wa svg{width:34px;height:34px;flex:none}
+.wa b{font-family:Archivo;font-size:17px;display:block}
+.tagl{display:flex;flex-wrap:wrap;gap:6px}
+.tagl span{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 11px;font-size:13.5px}
+.av{width:150px;height:150px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 8px rgba(255,255,255,.25);margin:6px 0 8px}
+.av svg{width:100%;height:100%}
+.bubble{background:#fff;color:var(--ink);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:15px;line-height:1.4;align-self:flex-start;max-width:92%}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0}
+.months span{border-radius:10px;padding:8px 0;text-align:center;font-size:13px;font-weight:600;background:rgba(255,255,255,.1);color:rgba(255,255,255,.55)}
+.months span.on{background:var(--lime);color:var(--ink)}
+.months span.sz{box-shadow:inset 0 0 0 2px #fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.pc{background:#fff;border-radius:14px;overflow:hidden;color:var(--ink)}
+.pc img,.pc .ph2{display:block;width:100%;aspect-ratio:3/3.4;object-fit:cover;background:#eef0f5}
+.pc .ph2{display:grid;place-items:center}.pc .ph2 svg{width:46%;color:var(--navy)}
+.pc span{display:block;padding:6px 9px 8px;font-size:13px;font-weight:600;line-height:1.2}
+.grid.g3 .pc img,.grid.g3 .pc .ph2{aspect-ratio:1}
+.grid.g3 .pc span{font-size:12px;padding:5px 7px 6px}
+.swrow{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.14);border-radius:14px;padding:9px 12px}
+.sw{width:38px;height:38px;border-radius:10px;border:3px solid #fff;flex:none}
+.swrow b{font-family:Archivo}
+.xmas{background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;display:flex;gap:8px;align-items:center}
+.xmas svg{width:22px;height:22px;flex:none;color:var(--lime)}
+.share{background:#fff;color:var(--ink);border-radius:24px;padding:16px;display:grid;gap:10px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.share .hd{display:flex;justify-content:space-between;align-items:center}
+.share .hd svg.lg{color:var(--navy);width:70px;height:27px;margin:0}
+.share .hd span{font-size:12px;font-weight:600;background:var(--lime);border-radius:99px;padding:3px 10px}
+.share .who{display:flex;gap:10px;align-items:center}
+.share .who .ic{width:46px;height:46px;border-radius:50%;background:var(--mag);display:grid;place-items:center;flex:none}
+.share .who .ic svg{width:26px;height:26px;color:#fff}
+.share .who b{font-family:Archivo;font-size:21px;line-height:1.05;display:block}
+.share .who small{font-size:13px;color:#5b6283}
+.share .th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.share .th img,.share .th .ph2{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eef0f5}
+.share .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.share .nums b{display:block;font-family:Archivo;font-size:20px;line-height:1.05}
+.share .nums .ln{font-size:14px;line-height:1.15}
+.share .nums small{font-size:11.5px;color:#5b6283}
+.share .ft{font-size:12.5px;color:#5b6283;text-align:center}
+.cb{display:flex;gap:12px;align-items:center}
+.cb .pct{font-family:Archivo;font-weight:900;font-size:40px;line-height:.9;background:var(--lime);color:var(--ink);border-radius:16px;padding:10px 12px;flex:none}
+.coupon{border:2px dashed #fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.coupon b{font-family:Archivo;font-size:22px;letter-spacing:.04em}
+.lnk{color:#fff;font-weight:600}
+/* porta de entrada (CPF) */
+.gate{position:absolute;inset:0;z-index:10;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:calc(40px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
+.gate .ph{position:absolute;inset:0;z-index:0;background:url(img/loja.jpg) center/cover}
+.gate .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,33,64,.2) 0%,rgba(26,33,64,.5) 30%,rgba(26,33,64,.97) 60%)}
+.gate>*{position:relative;z-index:1}
+.gate .lg{position:absolute;top:calc(40px + env(safe-area-inset-top));left:22px;width:110px;height:43px;color:#fff}
+.gate h1{font-size:clamp(34px,10vw,44px);font-weight:900}
+.gate form{display:grid;gap:8px}
+.gate label{font-size:14px}
+.gate input{width:100%;font-size:18px;padding:13px 14px;border-radius:14px;border:0;color:var(--ink);letter-spacing:.04em}
+.gate .err{color:#ffd0e2;font-size:14px;min-height:20px;margin:0}
+.gate small{font-size:12.5px;opacity:.8}
+.load{position:absolute;inset:0;z-index:11;display:grid;place-items:center;background:var(--ink)}
+.load span{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--lime);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 140 54"><path fill-rule="evenodd" fill="currentColor" d="M120.25,9.50 L117.62,10.25 L116.38,11.12 L115.25,12.50 L114.25,14.88 L113.75,17.38 L113.50,20.38 L113.50,34.00 L114.25,39.38 L115.12,41.38 L115.88,42.38 L117.62,43.75 L118.75,44.25 L120.62,44.62 L122.25,44.62 L123.50,44.38 L125.62,43.50 L127.00,42.25 L128.00,40.50 L128.75,37.75 L129.25,32.25 L129.38,23.50 L128.62,15.50 L127.50,12.50 L126.25,11.00 L124.88,10.12 L122.50,9.50Z M121.00,11.50 L123.88,11.88 L124.38,12.12 L125.75,13.62 L126.75,16.62 L127.25,21.75 L127.25,32.38 L126.62,38.12 L126.12,39.75 L125.12,41.25 L123.88,42.12 L122.50,42.50 L120.25,42.50 L118.88,42.12 L117.00,40.50 L116.00,38.38 L115.50,33.62 L115.50,20.12 L115.88,16.38 L117.12,13.38 L118.12,12.38 L119.38,11.75Z M44.62,3.50 L43.88,4.25 L43.12,6.38 L42.88,7.75 L41.12,12.50 L40.88,13.88 L39.12,18.75 L36.88,26.38 L36.00,28.50 L33.88,35.75 L32.12,40.50 L31.88,42.00 L30.12,46.75 L29.75,48.50 L29.38,49.00 L29.38,49.75 L29.75,50.12 L35.38,50.12 L35.88,49.75 L36.62,47.88 L38.88,39.75 L39.75,38.88 L55.50,38.88 L56.50,39.88 L59.25,49.75 L59.88,50.12 L65.50,50.12 L65.88,49.75 L65.88,48.88 L65.00,46.88 L63.75,42.25 L63.00,40.50 L62.75,39.00 L62.00,37.25 L60.75,32.62 L60.00,30.88 L59.62,29.00 L58.00,24.38 L57.50,22.25 L57.00,21.25 L56.75,19.88 L51.88,4.38 L51.50,3.75 L50.88,3.50Z M47.50,11.88 L47.88,11.88 L48.50,12.62 L50.12,18.75 L50.88,20.62 L51.12,22.12 L51.88,24.00 L52.25,26.00 L52.88,27.50 L53.12,29.00 L53.75,30.38 L54.25,32.62 L53.50,33.50 L41.50,33.50 L41.00,33.00 L41.00,32.00 L41.75,30.50 L42.12,28.50 L42.75,27.12 L43.88,22.88 L46.75,14.12 L46.88,12.88Z M3.50,3.50 L2.75,4.25 L2.75,7.38 L3.25,8.00 L13.00,8.00 L13.50,8.12 L14.12,8.75 L14.12,49.38 L14.38,49.88 L14.88,50.12 L19.62,50.12 L20.25,49.50 L20.25,9.00 L21.12,8.12 L30.75,8.00 L31.38,7.50 L31.50,7.00 L31.38,4.12 L30.62,3.50Z M85.12,2.50 L81.25,3.00 L77.62,4.38 L76.12,5.38 L74.12,7.25 L72.00,10.88 L71.00,14.12 L70.25,18.88 L70.25,33.50 L71.25,40.75 L72.75,44.75 L74.62,47.38 L76.12,48.75 L77.50,49.62 L80.50,50.88 L83.62,51.50 L88.12,51.50 L91.50,50.75 L94.12,49.50 L96.25,47.88 L97.62,46.25 L98.75,44.50 L99.88,41.50 L100.38,38.38 L100.38,33.88 L99.62,33.25 L90.88,33.25 L90.12,34.12 L90.12,37.50 L89.88,39.50 L88.62,41.75 L87.38,42.50 L85.50,42.88 L84.25,42.62 L82.88,42.00 L81.88,41.00 L81.12,39.62 L80.88,38.62 L80.12,32.12 L80.12,20.25 L81.00,14.38 L81.88,12.88 L83.38,11.75 L84.62,11.38 L86.50,11.38 L87.75,11.75 L88.88,12.75 L89.62,14.38 L89.88,15.88 L89.88,19.12 L90.38,19.75 L99.50,19.75 L100.12,19.00 L100.12,15.88 L99.75,12.75 L98.75,9.88 L97.62,7.88 L95.38,5.50 L93.50,4.25 L90.88,3.12Z M82.75,4.75 L88.62,4.75 L90.75,5.25 L92.88,6.25 L94.00,7.00 L95.62,8.62 L96.75,10.38 L97.62,12.62 L98.00,14.50 L98.12,17.00 L97.62,17.75 L92.62,17.88 L91.88,17.25 L91.62,13.88 L90.62,11.62 L89.12,10.12 L87.62,9.50 L86.12,9.25 L84.12,9.38 L82.00,10.12 L80.25,11.62 L79.12,13.62 L78.50,16.50 L78.12,21.00 L78.12,32.62 L79.12,40.00 L80.25,42.25 L81.50,43.62 L83.50,44.50 L84.62,44.75 L87.88,44.50 L89.38,43.75 L90.62,42.50 L91.50,41.00 L92.00,38.75 L92.12,36.12 L92.75,35.38 L97.50,35.25 L98.25,35.88 L98.38,36.25 L98.25,39.25 L97.88,41.38 L96.88,43.75 L94.62,46.62 L93.12,47.75 L91.12,48.75 L87.00,49.62 L83.62,49.50 L80.75,48.88 L77.00,46.88 L75.00,44.62 L74.00,42.88 L72.88,39.00 L72.12,30.25 L72.12,21.62 L73.00,14.12 L74.12,11.00 L75.12,9.25 L76.25,7.88 L77.25,7.00 L79.38,5.75Z M120.62,2.38 L116.25,3.00 L112.88,4.25 L111.38,5.25 L109.12,7.38 L107.25,10.25 L106.25,13.25 L105.38,20.00 L105.25,30.62 L105.50,35.25 L106.25,40.62 L107.25,43.62 L108.38,45.62 L110.50,48.00 L112.75,49.62 L115.12,50.75 L119.62,51.62 L123.50,51.62 L127.88,50.62 L130.00,49.62 L131.50,48.62 L134.50,45.50 L135.75,43.12 L136.75,39.62 L137.38,32.62 L137.38,21.25 L136.62,14.00 L135.75,11.00 L133.62,7.38 L130.75,4.88 L127.38,3.25 L123.50,2.50Z M121.12,4.38 L125.00,4.75 L128.25,5.75 L130.38,7.00 L132.88,9.75 L133.88,11.88 L134.75,14.88 L135.12,18.00 L135.38,24.38 L135.38,31.25 L135.00,37.75 L134.00,42.00 L133.38,43.38 L132.12,45.25 L130.38,47.00 L129.25,47.75 L126.50,49.00 L121.88,49.75 L118.62,49.50 L115.62,48.75 L113.50,47.75 L112.00,46.62 L110.12,44.62 L109.00,42.62 L108.00,39.25 L107.38,29.62 L107.38,22.62 L107.75,16.62 L108.12,14.12 L109.38,10.62 L110.88,8.38 L113.50,6.25 L116.38,5.00Z"/></symbol>
+</defs></svg>
+<main class="phone">
+  <div class="bars" id="bars"></div>
+  <div class="track" id="track" tabindex="0" aria-label="Sua retrospectiva"></div>
+  <div class="nav"><button id="prev" aria-label="Tela anterior">‹</button><button id="next">Próxima ›</button></div>
+
+  <section class="gate" id="gate" hidden>
+    <div class="ph"></div>
+    <svg class="lg" aria-label="TACO"><use href="#logo"/></svg>
+    <h1>Sua retrospectiva TACO 2026 chegou</h1>
+    <p>Descubra o que você levou, sua cor do ano, seu grupo de cliente e muito mais.</p>
+    <form id="cpfForm" novalidate>
+      <label for="cpf">Digite seu CPF pra abrir</label>
+      <input id="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" type="submit">Ver minha retrospectiva</button>
+    </form>
+    <small>Usamos o CPF só pra encontrar as suas compras. Nada fica salvo nesta página.</small>
+  </section>
+  <div class="load" id="load" hidden><span></span></div>
+</main>
+
+<script>
+{
+/* ======= CONFIGURAÇÃO ======= */
+const APPS_SCRIPT_URL = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+const CADASTRO_URL = 'https://crmtaco.github.io/cadastro/?loja=retro2026';
+const SAC_WA = '21993724713';
+
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESX = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SAZ = {5:'Dia dos Namorados', 7:'Dia dos Pais', 10:'Black Friday', 11:'Natal'};
+const IMG = {TOP:['camiseta','Camisetas'], POLO:['polo','Polos'], JEANS:['jeans','Jeans'], BAIXO:['bermuda','Bermudas e shorts'], AGASALHO:['casaco','Casacos'], CUECA:['cueca','Cuecas'], MEIA:['meia','Meias'], CINTO:['cinto','Cintos'], VESTIDO:[null,'Vestidos'], OUTRO:[null,'Acessórios']};
+const LOJA_WA = {
+ 'BarraShopping':'21973802680','Shopping Tijuca':'21990116877','NorteShopping':'21976096043','Plaza Shopping Niterói':'21993752199',
+ 'Shopping Manauara':'21976015491','Shopping Recife':'21993780559','Amazonas Shopping':'21993533827','Shopping Iguatemi Bosque Fortaleza':'21991877058',
+ 'Shopping Nova América':'21976118991','Shopping Rio Sul':'21976281894','Shopping Carioca':'21992984289','Midmay Mall Shopping':'21992990942',
+ 'Américas Shopping':'21992550869','Botafogo Praia Shopping':'21993223792','Shopping Guararapes':'21976226171','Shopping da Bahia':'21976251141',
+ 'RioMar Shopping Recife':'21976863119','Park Shopping Campo Grande':'21993484621','Shopping Conjunto Nacional':'21976504160','Shopping Vale Sul':'21993267053',
+ 'Shopping Rio Mar Fortaleza':'21991814439','ParkJacarepaguá Shopping':'21976045102','Copacabana':'21992186492','Niterói Centro':'21976173394',
+ 'Ribeirão Shopping':'21990129786','Vila Romana Shopping':'21973158955','Bangu Shopping':'21976205591','Shopping Pátio Alcântara':'21976219609',
+ 'Shopping Tacaruna':'21991851337','Ilha Plaza Shopping':'21992323685','Centro (Av. Rio Branco)':'21976151463','Salvador Shopping':'21991811396',
+ 'Madureira Shopping':'21976454467','Caxias Shopping':'21976141689','Shopping Vitória':'21976182752','Shopping da Gávea':'21976292053',
+ 'Shopping Nova Iguaçu':'21976401595','West Shopping':'21994814096','Partage Shopping São Gonçalo':'21993363252','Boulevard Shopping Brasília':'21976190726',
+ 'Ipanema':'21993173839','Shopping Grande Rio':'21992412765','Shopping Center Uberaba':'21990122095','Park Shopping Canoas':'21976418839',
+ 'Shopping Itaguaçu':'21976065108','Shopping Pátio Paulista':'21976477273','Shopping Vila Velha':'21992903454','Butantã Shopping':'21976519132',
+ 'Jockey Plaza Shopping':'21993909986','Iguaçu Top Shopping':'21976003064','Shopping São Gonçalo':'21976203855','Shopping Vila Olímpia':'21976339688',
+ 'Shopping Praia da Costa':'21992903454','Caxias Centro':'21992472834','Centro (Rua Gonçalves Dias)':'21993061278','Búzios - Rua das Pedras':'21976237365'
+};
+const COR = {
+ 'PRETO':['Preto','#1b1b1b'],'PTO':['Preto','#1b1b1b'],'BLACK':['Preto','#1b1b1b'],
+ 'AZ MAR':['Azul marinho','#22305a'],'MARINHO':['Azul marinho','#22305a'],
+ 'DSTYER':['Jeans destroyed','#6a8bb3'],'STONE':['Jeans stone','#5a7aa3'],'S STON':['Jeans stone','#5a7aa3'],'STON N':['Jeans stone','#5a7aa3'],'AZ JNS':['Azul jeans','#4a6c9b'],
+ 'BRANCO':['Branco','#f4f4f4'],'BCO':['Branco','#f4f4f4'],
+ 'KHAKI':['Cáqui','#b9a77f'],'CHINO':['Cáqui','#b9a77f'],'OFF WH':['Off-white','#efe9dc'],'OFF':['Off-white','#efe9dc'],'CRU':['Cru','#ece3cf'],'NUDE':['Nude','#e3c7ad'],
+ 'GRAFIT':['Grafite','#4a4d52'],'GRAF':['Grafite','#4a4d52'],'CHUMBO':['Chumbo','#55585e'],'CINZA':['Cinza','#9a9ca1'],'CINZ':['Cinza','#9a9ca1'],
+ 'MARROM':['Marrom','#6b4a33'],'CAFE':['Café','#5a3c28'],'HAVANA':['Havana','#7a5236'],'CAMEL':['Camel','#b98a5a'],
+ 'VD MSG':['Verde musgo','#5b6236'],'VERDE':['Verde','#3f7d4e'],'VD CL':['Verde claro','#a8c4a0'],'VD MIL':['Verde militar','#4b5a35'],'VD ES':['Verde escuro','#2f4a33'],'VD BND':['Verde bandeira','#1f7a3a'],
+ 'AZ CL':['Azul claro','#a9c6e3'],'AZUL':['Azul','#2c4f8f'],'AZ ES':['Azul escuro','#1f3561'],'AZ RYL':['Azul royal','#2a4fb8'],'AZ PET':['Azul petróleo','#1f5560'],'AZ TQS':['Turquesa','#3fa7b0'],
+ 'VINHO':['Vinho','#6d1f2f'],'VERM':['Vermelho','#b3222c'],'VRM ES':['Vermelho escuro','#8a1c24'],'VRM CL':['Vermelho','#cf3a3f'],
+ 'RSA CL':['Rosa','#ecb6c6'],'RSA ES':['Rosa','#c9667f'],'PINK':['Pink','#e0457b'],'AMR CL':['Amarelo','#f0d77a'],'AMR':['Amarelo','#e8c24a'],'AMR ES':['Mostarda','#c99a2e'],'MOSTAR':['Mostarda','#c99a2e'],
+ 'ROXO':['Roxo','#6b4a8f'],'LILAS':['Lilás','#b9a2d6'],'VIOLET':['Violeta','#7b4fb0'],'TELHA':['Telha','#b8553a'],'LARANJ':['Laranja','#e27b37'],'SALMAO':['Salmão','#f0937a'],'GOIABA':['Goiaba','#e0607a']
+};
+const P = {
+ 1:{n:18000, c:'#d00c65', ico:'crown', t:'Você faz parte do clube de fãs da TACO', d:e=>`Só 6% dos nossos clientes chegaram aqui. Você voltou ${e.c} vezes e levou ${e.k} peças. A gente fica até sem graça.`},
+ 2:{n:29000, c:'#e27b37', ico:'hanger', t:'Você deu um upgrade no guarda-roupa', d:e=>`Voltou ${e.c} vezes e renovou de tudo um pouco: ${e.k} peças novas no armário.`},
+ 3:{n:15000, c:'#3d8aa3', ico:'heart', t:'Você é fiel ao que funciona', d:e=>`Voltou ${e.c} vezes e sempre levou aquilo que já sabe que veste bem. Pra que mudar, né?`},
+ 4:{n:70000, c:'#314572', ico:'star', t:'Você saiu daqui com o look completo', d:e=>`Numa visita só, montou o look: ${e.k} peças de categorias diferentes. Eficiência que a gente respeita.`},
+ 5:{n:65000, c:'#7f9a10', ico:'bag', t:'Tava precisando, né?', d:e=>`Uma só não ia dar conta: você levou ${e.k} de uma vez. A gaveta agradece.`},
+ 6:{n:30000, c:'#26386a', ico:'jeans', t:'Você é do time do jeans', d:()=>'Uma calça jeans e uma certeza: jeans bom é jeans TACO. O resto do guarda-roupa está esperando a vez dele.'},
+ 7:{n:30000, c:'#b40a58', ico:'gift', t:'Um presentinho certeiro', d:()=>'Uma peça, um sorriso. Se foi pra você ou pra alguém especial, a gente não conta pra ninguém.'},
+ 8:{n:25000, c:'#c4621f', ico:'target', t:'Missão cumprida', d:()=>'Você sabia exatamente o que queria. Entrou, achou, levou. Sem rodeio nenhum.'}
+};
+const IC = {
+  crown:'<path fill="currentColor" d="M8 46h48l4-28-14 10-14-18-14 18L4 18z"/><rect x="8" y="50" width="48" height="6" rx="2" fill="currentColor"/>',
+  hanger:'<path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M32 22a6 6 0 1 1 6-6c0 3-6 4-6 9v1L6 44a3 3 0 0 0 2 5h48a3 3 0 0 0 2-5L32 26"/>',
+  heart:'<path fill="currentColor" d="M32 56S6 41 6 23a13 13 0 0 1 26-6 13 13 0 0 1 26 6c0 18-26 33-26 33z"/>',
+  star:'<path fill="currentColor" d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z"/>',
+  bag:'<path fill="currentColor" d="M12 20h40l4 38H8z"/><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M22 24v-8a10 10 0 0 1 20 0v8"/>',
+  jeans:'<path fill="currentColor" d="M14 6h36l4 52H38l-6-30-6 30H10z"/><path stroke="#c2d841" stroke-width="3" d="M14 14h36"/>',
+  gift:'<rect x="8" y="24" width="48" height="12" rx="2" fill="currentColor"/><rect x="12" y="36" width="40" height="22" rx="2" fill="currentColor"/><path stroke="#c2d841" stroke-width="5" d="M32 24v34"/><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M32 22c-4-10-16-12-16-4s16 4 16 4zm0 0c4-10 16-12 16-4s-16 4-16 4z"/>',
+  target:'<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="32" r="4" fill="currentColor"/>',
+  dress:'<path fill="currentColor" d="M24 4h16l-2 12 12 40H14l12-40z"/>',
+  tag:'<path fill="currentColor" d="M6 30V8a2 2 0 0 1 2-2h22l28 28-24 24z"/><circle cx="18" cy="18" r="5" fill="#eef0f5"/>'
+};
+
+/* ======= utilidades ======= */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${IC[k]}</svg>`;
+const logo = () => '<svg class="lg" aria-label="TACO"><use href="#logo"/></svg>';
+const dec = s => { const b = atob(s.replace(/-/g,'+').replace(/_/g,'/') + '==='.slice((s.length + 3) % 4)); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, ch => ch.charCodeAt(0)))); };
+const fone = d => `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+const FEM_EXC = ['beatriz','raquel','isabel','isabelle','carmen','ingrid','rachel','thais','tais','lais','alice','ester','esther','simone','daniele','danielle','michele','michelle','gabriele','gabrielle','kellen','ellen','karen','miriam','ruth','agnes','liz','lis','evelyn','evellyn','jennifer','jaqueline','jacqueline','nicole','gisele','giselle','raissa','yasmin','jasmin','sabrine','caroline','carolina','luciene','rosiane','tatiane','viviane','eliane','cristiane','ariane','ketlen','kethellen','ketllen','rayane','raiane','emily','emilly','vitoria','sthefany','stefany','tiffany','kimberly','katlen','mirian','iris','nathaly','nathalie'];
+const MASC_EXC = ['luca','joshua','jonatha','jonata','elisa_m','nicolas','lucas','mattia','andrea_m'];
+const fem = n => { const x = (n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); if (MASC_EXC.includes(x)) return false; return FEM_EXC.includes(x) || /a$/.test(x) || /(ane|ene|elly|ely|lle|line)$/.test(x); };
+const mil = n => `mais de ${Math.floor(n/1000)} mil pessoas`;
+
+const avatar = (f) => {
+  const skin = f ? '#e9b48f' : '#c98e66', hair = f ? '#3a2418' : '#1f1a17';
+  return `<svg viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" fill="#6aaec3"/>
+  ${f ? `<path fill="${hair}" d="M44 70c-6-30 10-46 36-46s42 16 36 46c4 14 6 30 2 44H42c-4-14-2-30 2-44z"/>` : ''}
+  <path fill="#314572" d="M24 160c4-30 26-44 56-44s52 14 56 44z"/><path fill="#fff" d="M66 118l14 16 14-16z"/>
+  <rect x="70" y="96" width="20" height="22" rx="8" fill="${skin}"/><ellipse cx="80" cy="72" rx="28" ry="32" fill="${skin}"/>
+  ${f ? '' : `<path fill="${hair}" d="M52 62c0-20 12-30 28-30s28 10 28 30c-6-8-14-10-28-10s-22 2-28 10z"/>`}
+  <circle cx="70" cy="72" r="3.4" fill="#1a2140"/><circle cx="90" cy="72" r="3.4" fill="#1a2140"/>
+  <path d="M68 86q12 10 24 0" fill="none" stroke="#1a2140" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="62" cy="82" r="5" fill="#d00c65" opacity=".18"/><circle cx="98" cy="82" r="5" fill="#d00c65" opacity=".18"/></svg>`;
+};
+const img = k => IMG[k] && IMG[k][0] ? `<img src="img/${IMG[k][0]}.jpg" alt="">` : `<div class="ph2">${ic(k === 'VESTIDO' ? 'dress' : 'tag')}</div>`;
+const pcard = (k, label) => `<div class="pc">${img(k)}<span>${esc(label || (IMG[k] || IMG.OUTRO)[1])}</span></div>`;
+const dots = cols => `<div class="dots">${cols.map((c,i)=>`<i style="background:${c};width:${[220,120,60][i]}px;height:${[220,120,60][i]}px;opacity:${[.25,.3,.5][i]};${['top:-70px;right:-80px','bottom:90px;left:-50px','top:38%;right:24px'][i]}"></i>`).join('')}</div>`;
+
+const sug = (it) => {
+  const h = k => it.includes(k), out = [];
+  if (!h('TOP') && !h('POLO')) out.push(['POLO', h('JEANS') ? 'Uma polo pra fechar com o seu jeans' : 'Uma polo pra combinar']);
+  if (!h('JEANS')) out.push(['JEANS', h('TOP') || h('POLO') ? 'Um jeans pra acompanhar' : 'O jeans que segura qualquer look']);
+  if (!h('BAIXO') && out.length < 2) out.push(['BAIXO', 'Uma bermuda pro verão']);
+  if (!h('AGASALHO') && out.length < 2) out.push(['AGASALHO', 'Um casaco pra quando esfriar']);
+  if (!h('TOP') && out.length < 2) out.push(['TOP', 'Uma camiseta básica, que nunca sobra']);
+  return out.slice(0, 2);
+};
+
+/* ======= telas ======= */
+const slides = (e) => {
+  const p = P[e.p] || P[8];
+  const nome = e.n ? esc(e.n) : '';
+  const meses = MES.map((_, i) => (e.m >> i) & 1 ? i : -1).filter(i => i >= 0);
+  const sazM = meses.filter(m => SAZ[m]);
+  const itens = (e.i || []).filter(Boolean);
+  const loja = e.l ? esc(e.l) : null;
+  const outras = [...(e.o || []).map(esc), ...(e.s && loja ? ['o site'] : [])];
+  const wa = (e.l && LOJA_WA[e.l]) || SAC_WA;
+  const vf = fem(e.v);
+  const cor = COR[e.r];
+  const sg = sug(itens);
+  const quando = sazM.length
+    ? `<h2>Você aparece nas datas especiais</h2><p>${[...new Set(sazM.map(m => SAZ[m]))].join(' e ')}: a gente adora te ver nesses momentos. Mas sente sua falta na troca de estação, quando chegam as novidades e os lançamentos.</p>`
+    : (e.c === 1 && meses.length
+      ? `<h2>Você veio em ${MESX[meses[0]]}</h2><p>Nada de esperar a Black Friday, o Dia dos Pais ou o Dia dos Namorados. Você veio quando precisou. E da próxima vez que tiver um presente pra dar, pode contar com a TACO.</p>`
+      : `<h2>Você vem quando dá vontade</h2><p>Nada de esperar a Black Friday, o Dia dos Pais ou o Dia dos Namorados. E da próxima vez que tiver um presente pra dar, pode contar com a TACO.</p>`);
+  const S = [];
+  S.push({cls:'cover', h:`<div class="ph"></div>${logo()}<h2 class="hi">Oi${nome ? ', ' + nome : ''}!</h2><p>2026 foi um ano e tanto, e você fez parte dele. A gente separou tudo o que viveu com você por aqui.</p><button class="go" data-next>Bora ver</button>`});
+  S.push({bg:p.c, h:`${dots(['#fff','#c2d841','#fff'])}${logo()}<div class="badge">${ic(p.ico)}</div><h2>${p.t}</h2><p>${p.d(e)}</p><p class="k">Você e ${mil(p.n)} estão nesse grupo.</p>
+    <div class="stats"><div><b>${e.c}</b><span>${e.c > 1 ? 'visitas' : 'visita'}</span></div><div><b>${e.k}</b><span>${e.k > 1 ? 'peças' : 'peça'}</span></div><div><b>${e.d === 2026 || !e.d ? 'Novo' : e.d}</b><span>${e.d === 2026 || !e.d ? 'aqui em 2026' : 'cliente desde'}</span></div></div>`});
+  const waBox = `<a class="wa" href="https://wa.me/55${wa}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" d="M22.6 19.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><div>E lembre-se: sempre que precisar, fale com a ${loja ? 'sua loja' : 'gente'} no WhatsApp<b>${fone(wa)}</b></div></a>`;
+  S.push(loja
+    ? {cls:'store', h:`<div class="pic">${logo()}</div><div class="bd"><p class="k">Sua TACO do coração</p><h2>${loja}</h2>
+      ${outras.length ? `<div class="tagl"><span>Também passou em:</span>${outras.map(o => `<span>${o}</span>`).join('')}</div>` : '<p>Fiel do começo ao fim do ano.</p>'}${waBox}</div>`}
+    : {cls:'store', h:`<div class="pic">${logo()}</div><div class="bd"><p class="k">Sua TACO do coração</p><h2>taco.com.br</h2><p>Você é da turma que compra no conforto de casa. E quando quiser experimentar, tem uma loja TACO perto de você.</p>${waBox}</div>`});
+  if (e.v) S.push({bg:'#e27b37', h:`${dots(['#fff','#d00c65','#c2d841'])}${logo()}<div class="av">${avatar(vf)}</div><p class="k">Quem cuida de você</p><h2>${esc(e.v)}</h2>
+    <div class="bubble">${e.c > 1
+      ? `Você tem ${vf ? 'uma vendedora' : 'um vendedor'} de preferência, que te ajuda sempre! Fala com ${vf ? 'ela' : 'ele'} no WhatsApp da loja quando precisar de presente ou de uma peça pra completar o armário.`
+      : `${esc(e.v)} te atendeu quando você precisou e está a postos pra te ajudar a escolher peças novas ou presentes.`}</div>`});
+  S.push({bg:'#314572', h:`${dots(['#6aaec3','#d00c65','#c2d841'])}${logo()}<p class="k">Quando você passou por aqui</p>
+    <div class="months">${MES.map((m,i)=>`<span class="${meses.includes(i)?'on':''} ${SAZ[i]?'sz':''}">${m}</span>`).join('')}</div>${quando}`});
+  S.push({bg:'#6aaec3', h:`${logo()}<p class="k">O que foi pra sacola em 2026</p><h2>${e.k > 1 ? 'Suas escolhas do ano' : 'Sua escolha do ano'}</h2>
+    <div class="grid ${itens.length > 2 ? 'g3' : ''}">${itens.slice(0,3).map(k => pcard(k)).join('')}</div>
+    ${cor || e.t ? `<div class="swrow">${cor ? `<span class="sw" style="background:${cor[1]}"></span>` : ''}<div>${cor ? `Sua cor do ano: <b>${cor[0]}</b>` : ''}${cor && e.t ? '<br>' : ''}${e.t ? `Tamanho que mais levou: <b>${esc(e.t)}</b>` : ''}</div></div>` : ''}`});
+  S.push({cls:'lt', bg:'#c2d841', h:`${logo()}<p class="k">Pra completar o que você já tem</p><h2>Combina com você</h2>
+    <div class="grid">${sg.map(s => pcard(s[0], s[1])).join('')}</div>
+    <p class="k"><b>Os indispensáveis</b>, que sempre cabem na sacola:</p>
+    <div class="grid g3">${['CUECA','MEIA','CINTO'].map(k => pcard(k)).join('')}</div>
+    <div class="xmas">${ic('gift')}Ainda dá tempo de garantir os presentes de Natal${loja ? ' na sua loja' : ''}.</div>`});
+  S.push({cls:'mid', bg:'#d00c65', h:`${dots(['#fff','#c2d841','#6aaec3'])}<p class="k">Seu 2026 em um card</p>
+    <div class="share"><div class="hd">${logo()}<span>Meu 2026</span></div>
+      <div class="who"><div class="ic">${ic(p.ico)}</div><div><b>${nome || 'Meu ano TACO'}</b><small>${p.t}</small></div></div>
+      <div class="th">${[...itens.filter(k => IMG[k] && IMG[k][0]), ...sg.map(s => s[0]), 'CUECA', 'MEIA'].slice(0,3).map(k => `<img src="img/${IMG[k][0]}.jpg" alt="">`).join('')}</div>
+      <div class="nums"><div><b>${e.c}</b><small>${e.c > 1 ? 'visitas' : 'visita'}</small></div><div><b>${e.k}</b><small>${e.k > 1 ? 'peças' : 'peça'}</small></div><div><b class="ln">${loja || 'taco.com.br'}</b><small>minha loja</small></div></div>
+      <div class="ft">${cor ? 'Cor do ano: ' + cor[0] + ' · ' : ''}#MeuAnoTACO · @tacoloja</div></div>
+    <p>Tira um print, posta nos stories e marca a <b>@tacoloja</b>.</p>`});
+  S.push({bg:'#1a2140', h:`${dots(['#d00c65','#6aaec3','#c2d841'])}${logo()}
+    <div class="cb"><span class="pct">20%</span><h2 style="font-size:26px">Cashback de até 20% mais rápido e fácil</h2></div>
+    <p>Atualize seu cadastro e use o seu cashback na próxima compra, sem complicação no caixa.</p>
+    <a class="go" href="${CADASTRO_URL}" target="_blank" rel="noopener">Atualizar meu cadastro</a>
+    ${e.s ? '' : '<div class="coupon"><span>Sua primeira compra no site</span><b>TACOVIP</b><span>15% em taco.com.br</span></div>'}
+    <p>Segue a gente: <a class="lnk" href="https://www.instagram.com/tacoloja/" target="_blank" rel="noopener">@tacoloja</a> · <a class="lnk" href="https://www.taco.com.br" target="_blank" rel="noopener">taco.com.br</a></p>`});
+  return S;
+};
+
+/* ======= navegação ======= */
+const track = document.getElementById('track'), bars = document.getElementById('bars');
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+let cur = 0, total = 0;
+const go = (i, smooth = true) => { cur = Math.max(0, Math.min(total - 1, i)); track.scrollTo({left: cur * track.clientWidth, behavior: smooth ? 'smooth' : 'auto'}); upd(); };
+const upd = () => { [...bars.children].forEach((b, j) => b.classList.toggle('on', j <= cur)); prev.disabled = cur === 0; next.disabled = cur === total - 1; next.textContent = cur === total - 1 ? 'Fim' : 'Próxima ›'; };
+const render = (e) => {
+  const ss = slides(e); total = ss.length;
+  track.innerHTML = ss.map(s => `<section class="s ${s.cls || ''}" style="${s.bg ? 'background:' + s.bg : ''}">${s.h}</section>`).join('');
+  bars.innerHTML = ss.map(() => '<i></i>').join('');
+  track.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(cur + 1)));
+  go(0, false);
+};
+let t;
+track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { cur = Math.round(track.scrollLeft / track.clientWidth); upd(); }, 80); });
+prev.addEventListener('click', () => go(cur - 1));
+next.addEventListener('click', () => go(cur + 1));
+document.addEventListener('keydown', ev => { if (ev.target.tagName === 'INPUT') return; if (ev.key === 'ArrowRight') go(cur + 1); if (ev.key === 'ArrowLeft') go(cur - 1); });
+
+/* ======= entrada: link individual ou CPF ======= */
+const gate = document.getElementById('gate'), load = document.getElementById('load');
+const ping = (origem, p) => { if (!APPS_SCRIPT_URL.startsWith('http')) return; try { fetch(`${APPS_SCRIPT_URL}?action=view&o=${origem}&p=${p || 0}`, {mode:'no-cors'}); } catch (_) {} };
+const abrir = (codigo, origem) => { const e = dec(codigo); render(e); gate.hidden = true; ping(origem, e.p); };
+const cpfOk = c => { if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false; const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; }; return dv(9) === +c[9] && dv(10) === +c[10]; };
+const inp = document.getElementById('cpf'), err = document.getElementById('err');
+inp.addEventListener('input', () => { const d = inp.value.replace(/\D/g, '').slice(0, 11); inp.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); err.textContent = ''; });
+document.getElementById('cpfForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const c = inp.value.replace(/\D/g, '');
+  if (!cpfOk(c)) { err.textContent = 'Confere o CPF? Parece que falta ou sobra algum número.'; return; }
+  load.hidden = false;
+  try {
+    const r = await fetch(`${APPS_SCRIPT_URL}?action=retro&cpf=${c}`);
+    const j = await r.json();
+    if (j.ok && j.codigo) abrir(j.codigo, 'cpf');
+    else err.textContent = 'Não achamos compras de 2026 nesse CPF. Fala com a gente no WhatsApp (21) 99372-4713.';
+  } catch (_) { err.textContent = 'Deu um probleminha aqui. Tenta de novo em alguns segundos.'; }
+  load.hidden = true;
+});
+
+const c = new URLSearchParams(location.search).get('c');
+if (c) { try { abrir(c, 'link'); } catch (_) { gate.hidden = false; } } else { gate.hidden = false; }
+}
+</script>
+</body>
+</html>
