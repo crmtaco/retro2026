@@ -101,6 +101,15 @@ button,input{font:inherit}
 .coupon{border:2px dashed #fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .coupon b{font-family:Archivo;font-size:22px;letter-spacing:.04em}
 .lnk{color:#fff;font-weight:600}
+.xmas.site{background:#fff;color:var(--ink);text-decoration:none}.xmas.site svg{color:var(--navy)}
+.f{display:grid;gap:6px}
+.f label{font-size:13px;opacity:.92}
+.f input[type=text],.f input[type=email],.f input[type=tel]{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:#fff;color:var(--ink)}
+.f .ck{display:flex;gap:8px;align-items:center;font-size:14px;opacity:1}.f .ck input{width:20px;height:20px}
+.ferr{color:#ffd0e2;font-size:13.5px;min-height:18px;margin:0}
+.cta{background:var(--lime);color:var(--ink);border:0;border-radius:14px;min-height:48px;font-weight:700;cursor:pointer;font-family:Archivo;font-size:17px;margin-top:2px}
+.cta:disabled{opacity:.6}
+.okb{display:grid;gap:8px}
 /* porta de entrada (CPF) */
 .gate{position:absolute;inset:0;z-index:10;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:calc(40px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
 .gate .ph{position:absolute;inset:0;z-index:0;background:url(img/loja.jpg) center/cover}
@@ -147,7 +156,6 @@ button,input{font:inherit}
 {
 /* ======= CONFIGURAÇÃO ======= */
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmtNpCuRxJf7s-rfW0LjceyFlYrjeofxpLd2eosoam7Fg2WQWrUusPHbGrXcG4ih6r/exec';
-const CADASTRO_URL = 'https://crmtaco.github.io/cadastro/?loja=retro2026';
 const SAC_WA = '21993724713';
 
 const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -283,7 +291,8 @@ const slides = (e) => {
     <div class="grid">${sg.map(s => pcard(s[0], s[1])).join('')}</div>
     <p class="k"><b>Os indispensáveis</b>, que sempre cabem na sacola:</p>
     <div class="grid g3">${['CUECA','MEIA','CINTO'].map(k => pcard(k)).join('')}</div>
-    <div class="xmas">${ic('gift')}Ainda dá tempo de garantir os presentes de Natal${loja ? ' na sua loja' : ''}.</div>`});
+    <div class="xmas">${ic('gift')}Ainda dá tempo de garantir os presentes de Natal${loja ? ' na sua loja' : ''}.</div>
+    <a class="xmas site" href="https://www.taco.com.br" target="_blank" rel="noopener">${ic('bag')}<span>Ou compre no site pra receber ou retirar rápido: <b>taco.com.br</b></span></a>`});
   S.push({cls:'mid', bg:'#d00c65', h:`${dots(['#fff','#c2d841','#6aaec3'])}<p class="k">Seu 2026 em um card</p>
     <div class="share"><div class="hd">${logo()}<span>Meu 2026</span></div>
       <div class="who"><div class="ic">${ic(p.ico)}</div><div><b>${nome || 'Meu ano TACO'}</b><small>${p.t}</small></div></div>
@@ -294,10 +303,45 @@ const slides = (e) => {
   S.push({bg:'#1a2140', h:`${dots(['#d00c65','#6aaec3','#c2d841'])}${logo()}
     <div class="cb"><span class="pct">20%</span><h2 style="font-size:26px">Cashback de até 20% mais rápido e fácil</h2></div>
     <p>Atualize seu cadastro e use o seu cashback na próxima compra, sem complicação no caixa.</p>
-    <a class="go" href="${CADASTRO_URL}" target="_blank" rel="noopener">Atualizar meu cadastro</a>
+    <form class="f" id="cadForm" novalidate>
+      <label for="cCpf">CPF</label><input id="cCpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" value="${CPF_ATUAL ? CPF_ATUAL.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : ''}">
+      <label for="cCel">Celular com WhatsApp</label><input id="cCel" type="tel" autocomplete="tel" placeholder="(21) 90000-0000">
+      <label for="cEm">E-mail</label><input id="cEm" type="email" autocomplete="email" placeholder="voce@email.com">
+      <label for="cNas">Data de nascimento</label><input id="cNas" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10">
+      <label class="ck"><input type="checkbox" id="cOpt" checked> Quero receber novidades da minha loja no WhatsApp</label>
+      <p class="ferr" id="cErr" role="alert"></p>
+      <button class="cta" type="submit">Atualizar meu cadastro</button>
+    </form>
+    <div class="okb" id="cOk" hidden><h2 style="font-size:26px">Prontinho${nome ? ', ' + nome : ''}!</h2><p>Cadastro atualizado. Na próxima compra é só informar o CPF no caixa ou no site pra usar o cashback.</p></div>
     ${e.s ? '' : '<div class="coupon"><span>Sua primeira compra no site</span><b>TACOVIP</b><span>15% em taco.com.br</span></div>'}
     <p>Segue a gente: <a class="lnk" href="https://www.instagram.com/tacoloja/" target="_blank" rel="noopener">@tacoloja</a> · <a class="lnk" href="https://www.taco.com.br" target="_blank" rel="noopener">taco.com.br</a></p>`});
   return S;
+};
+
+/* ======= cadastro ======= */
+let CPF_ATUAL = '';
+const mascCpf = v => { const d = v.replace(/\D/g, '').slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); };
+const mascCel = v => { const d = v.replace(/\D/g, '').slice(0, 11); return d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d; };
+const mascData = v => { const d = v.replace(/\D/g, '').slice(0, 8); return d.replace(/(\d{2})(\d)/, '$1/$2').replace(/(\d{2})(\d)/, '$1/$2'); };
+const ligaCadastro = (e) => {
+  const f = document.getElementById('cadForm'); if (!f) return;
+  const $ = id => document.getElementById(id), errC = $('cErr');
+  $('cCpf').addEventListener('input', ev => { ev.target.value = mascCpf(ev.target.value); errC.textContent = ''; });
+  $('cCel').addEventListener('input', ev => { ev.target.value = mascCel(ev.target.value); errC.textContent = ''; });
+  $('cNas').addEventListener('input', ev => { ev.target.value = mascData(ev.target.value); errC.textContent = ''; });
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const cpf = $('cCpf').value.replace(/\D/g, ''), cel = $('cCel').value.replace(/\D/g, ''), em = $('cEm').value.trim(), nas = $('cNas').value;
+    if (!cpfOk(cpf)) { errC.textContent = 'Confere o CPF? Parece que falta ou sobra algum número.'; return; }
+    if (cel.length < 10) { errC.textContent = 'Confere o celular, com DDD.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { errC.textContent = 'Confere o e-mail?'; return; }
+    if (nas && !/^\d{2}\/\d{2}\/\d{4}$/.test(nas)) { errC.textContent = 'A data de nascimento fica assim: dd/mm/aaaa.'; return; }
+    const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Enviando...';
+    try {
+      await fetch(APPS_SCRIPT_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({action:'cadastro', cpf, celular: cel, email: em, nascimento: nas, optin_whatsapp: $('cOpt').checked, loja: e.l || '', grupo: e.p || ''})});
+      f.hidden = true; $('cOk').hidden = false;
+    } catch (_) { errC.textContent = 'Deu um probleminha aqui. Tenta de novo em alguns segundos.'; btn.disabled = false; btn.textContent = 'Atualizar meu cadastro'; }
+  });
 };
 
 /* ======= navegação ======= */
@@ -311,6 +355,7 @@ const render = (e) => {
   track.innerHTML = ss.map(s => `<section class="s ${s.cls || ''}" style="${s.bg ? 'background:' + s.bg : ''}">${s.h}</section>`).join('');
   bars.innerHTML = ss.map(() => '<i></i>').join('');
   track.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(cur + 1)));
+  ligaCadastro(e);
   go(0, false);
 };
 let t;
@@ -321,7 +366,7 @@ document.addEventListener('keydown', ev => { if (ev.target.tagName === 'INPUT') 
 
 /* ======= entrada: link individual ou CPF ======= */
 const gate = document.getElementById('gate'), load = document.getElementById('load');
-const ping = (origem, p) => { if (!APPS_SCRIPT_URL.startsWith('http')) return; try { fetch(`${APPS_SCRIPT_URL}?action=view&o=${origem}&p=${p || 0}`, {mode:'no-cors'}); } catch (_) {} };
+const ping = (origem, p) => { if (!APPS_SCRIPT_URL.startsWith('http')) return; try { fetch(`${APPS_SCRIPT_URL}?action=view&o=${origem}&p=${p || 0}`, {mode:'no-cors'}).catch(() => {}); } catch (_) {} };
 const abrir = (codigo, origem) => { const e = dec(codigo); render(e); gate.hidden = true; ping(origem, e.p); };
 const cpfOk = c => { if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false; const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; }; return dv(9) === +c[9] && dv(10) === +c[10]; };
 const inp = document.getElementById('cpf'), err = document.getElementById('err');
@@ -334,8 +379,8 @@ document.getElementById('cpfForm').addEventListener('submit', async ev => {
   try {
     const r = await fetch(`${APPS_SCRIPT_URL}?action=retro&cpf=${c}`);
     const j = await r.json();
-    if (j.ok && j.codigo) abrir(j.codigo, 'cpf');
-    else err.textContent = 'Não achamos compras de 2026 nesse CPF. Fala com a gente no WhatsApp (21) 99372-4713.';
+    if (j.ok && j.codigo) { CPF_ATUAL = c; abrir(j.codigo, 'cpf'); }
+    else err.innerHTML = 'Não achamos compras de 2026 nesse CPF. Que tal começar agora? Use o cupom <b>TACOVIP</b> e ganhe 15% na primeira compra em <a href="https://www.taco.com.br" style="color:#c2d841">taco.com.br</a>.';
   } catch (_) { err.textContent = 'Deu um probleminha aqui. Tenta de novo em alguns segundos.'; }
   load.hidden = true;
 });
